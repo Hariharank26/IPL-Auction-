@@ -1,0 +1,855 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+    background-color: #0B0E14;
+    color: #F3F4F6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Thin translucent scrollbars */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  /* Hide scrollbar utility */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Broadcast Typography System: Barlow Condensed + Plus Jakarta Sans + Tabular Numerals */
+.font-display {
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.font-body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+.font-timer {
+  font-family: "Barlow Condensed", "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+
+.font-teko {
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.font-condensed {
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0.015em;
+}
+.font-sports {
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Deep Stadium Night Surface & 2% Grain Overlay */
+.war-room-card {
+  background-color: #131822;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.war-room-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+/* Diagonal Corner Cuts for SOLD / UNSOLD Slam Stamp */
+.stamp-clip {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+@keyframes stampSlamShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-4px, 3px, 0); }
+  30% { transform: translate3d(4px, -3px, 0); }
+  45% { transform: translate3d(-3px, -2px, 0); }
+  60% { transform: translate3d(3px, 2px, 0); }
+  75% { transform: translate3d(-1px, 1px, 0); }
+}
+
+.animate-stamp-shake {
+  animation: stampSlamShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ===================================================
+   APPLE HUMAN INTERFACE GUIDELINES DESIGN SYSTEM
+   Exact System Colors, SF Pro Typography & Materials
+   =================================================== */
+
+:root {
+  /* Apple Dark Mode System Palette */
+  --apple-system-blue: #0A84FF;
+  --apple-system-green: #30D158;
+  --apple-system-indigo: #5E5CE6;
+  --apple-system-orange: #FF9F0A;
+  --apple-system-pink: #FF375F;
+  --apple-system-purple: #BF5AF2;
+  --apple-system-red: #FF453A;
+  --apple-system-teal: #64D2FF;
+  --apple-system-yellow: #FFD60A;
+
+  /* Apple System Grays (Dark Mode) */
+  --apple-gray-1: #8E8E93;
+  --apple-gray-2: #636366;
+  --apple-gray-3: #48484A;
+  --apple-gray-4: #3A3A3C;
+  --apple-gray-5: #2C2C2E;
+  --apple-gray-6: #1C1C1E;
+
+  /* Apple Dynamic Hierarchy Labels */
+  --apple-label-primary: #FFFFFF;
+  --apple-label-secondary: rgba(235, 235, 245, 0.64);
+  --apple-label-tertiary: rgba(235, 235, 245, 0.36);
+  --apple-label-quaternary: rgba(235, 235, 245, 0.18);
+
+  /* Backgrounds */
+  --apple-bg-base: #000000;
+  --apple-bg-secondary: #1C1C1E;
+  --apple-bg-tertiary: #2C2C2E;
+}
+
+/* Apple System Typography Scale & Optical Tracking */
+.apple-large-title {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.apple-title-1 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.apple-title-2 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.apple-title-3 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.apple-headline {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.apple-body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: -0.008em;
+  color: var(--apple-label-secondary);
+}
+
+.apple-subheadline {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: var(--apple-label-secondary);
+}
+
+.apple-footnote {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--apple-label-tertiary);
+}
+
+.apple-caption {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--apple-label-tertiary);
+}
+
+.apple-mono-number {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Backward compatibility aliases mapped to Apple System Colors */
+.bg-pitch-black {
+  background-color: #000000;
+}
+.bg-arena-slate {
+  background-color: rgba(28, 28, 30, 0.85);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
+.border-arena-slate {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+.text-neon-lime {
+  color: #30D158;
+}
+.bg-neon-lime {
+  background-color: #30D158;
+  color: #000000;
+}
+.border-neon-lime {
+  border-color: rgba(48, 209, 88, 0.4);
+}
+.text-auction-gold {
+  color: #FFD60A;
+}
+.bg-auction-gold {
+  background-color: #FFD60A;
+  color: #000000;
+}
+.border-auction-gold {
+  border-color: rgba(255, 214, 10, 0.4);
+}
+.text-electric-lime {
+  color: #30D158;
+}
+.text-electric-lime-glow {
+  color: #30D158;
+  text-shadow: 0 0 16px rgba(48, 209, 88, 0.35);
+}
+.bg-electric-lime {
+  background-color: #30D158;
+  color: #000000;
+}
+.border-electric-lime {
+  border-color: rgba(48, 209, 88, 0.4);
+}
+.ring-electric-lime {
+  box-shadow: 0 0 0 2px #30D158, 0 0 24px rgba(48, 209, 88, 0.25);
+}
+.glow-lime {
+  box-shadow: 0 0 25px rgba(48, 209, 88, 0.2);
+}
+
+/* Apple Fluid Ambient Stage Lighting (Dark Mode Spotlight) */
+.bg-stadium-mesh {
+  background-color: #000000;
+  background-image: 
+    radial-gradient(ellipse 90% 50% at 50% -15%, rgba(10, 132, 255, 0.12) 0%, transparent 65%),
+    radial-gradient(circle 800px at 90% 20%, rgba(255, 255, 255, 0.02) 0%, transparent 55%),
+    radial-gradient(circle 600px at 10% 40%, rgba(48, 209, 88, 0.03) 0%, transparent 50%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+}
+
+.bg-carbon {
+  background-color: #08080b;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.015) 1px, #050508 0);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+/* Holographic Trading Card Sheen */
+@keyframes holoSheen {
+  0% { transform: translateX(-150%) rotate(25deg); }
+  100% { transform: translateX(250%) rotate(25deg); }
+}
+
+.holo-sheen-active {
+  position: relative;
+  overflow: hidden;
+}
+.holo-sheen-active::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.15) 30%,
+    rgba(255, 215, 0, 0.25) 35%,
+    rgba(0, 195, 255, 0.2) 40%,
+    rgba(255, 255, 255, 0.15) 45%,
+    transparent 55%
+  );
+  transform: rotate(25deg);
+  animation: holoSheen 6s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* ===================================================
+   APPLE FLUID DESIGN SYSTEM & TRANSLUCENT MATERIALS
+   =================================================== */
+
+/* Apple Translucent Materials with Inset Specular Highlights */
+.apple-glass {
+  background: rgba(18, 20, 28, 0.75);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 12px 36px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.apple-glass-thin {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.apple-glass-thick {
+  background: rgba(12, 14, 20, 0.9);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Apple Fluid Button: Instant pointer-down response (scale 0.97) + continuous settling */
+.apple-press {
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), opacity 100ms ease, background-color 150ms ease;
+  will-change: transform;
+}
+.apple-press:active {
+  transform: scale(0.97);
+}
+
+/* Apple Segmented Control Container & Active Pill */
+.apple-segmented-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9999px;
+  padding: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.apple-segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9999px;
+  padding: 5px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.65);
+  transition: all 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.apple-segmented-item:hover {
+  color: #FFFFFF;
+}
+.apple-segmented-item:active {
+  transform: scale(0.96);
+}
+.apple-segmented-item.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Apple System Action Paddles */
+.btn-paddle-primary {
+  background: linear-gradient(180deg, #30D158 0%, #248A3D 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 1rem;
+  box-shadow: 
+    0 8px 24px rgba(48, 209, 88, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease, background 150ms ease;
+  will-change: transform;
+}
+.btn-paddle-primary:hover {
+  background: linear-gradient(180deg, #38E063 0%, #299D45 100%);
+  box-shadow: 
+    0 10px 28px rgba(48, 209, 88, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.btn-paddle-primary:active {
+  transform: scale(0.97) translateY(1px);
+  box-shadow: 
+    0 4px 12px rgba(48, 209, 88, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-paddle-secondary {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.85rem;
+  color: #F5F5F7;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, background 150ms ease;
+  will-change: transform;
+}
+.btn-paddle-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.btn-paddle-secondary:active {
+  transform: scale(0.96) translateY(1px);
+}
+
+/* Apple System Blue Action */
+.apple-btn-blue {
+  background: linear-gradient(180deg, #0077ED 0%, #0062C4 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 6px 20px rgba(0, 119, 237, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
+}
+.apple-btn-blue:hover {
+  background: linear-gradient(180deg, #1A86F4 0%, #006AD5 100%);
+  box-shadow: 0 8px 25px rgba(0, 119, 237, 0.45);
+}
+.apple-btn-blue:active {
+  transform: scale(0.97);
+}
+
+/* Digital LED Display Numbers */
+.led-timer {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* Metallic Card Borders */
+.gold-card-border {
+  border: 2px solid #eab308;
+  box-shadow: 
+    0 0 15px rgba(234, 179, 8, 0.3),
+    inset 0 0 15px rgba(234, 179, 8, 0.15);
+}
+
+.platinum-card-border {
+  border: 2px solid #38bdf8;
+  box-shadow: 
+    0 0 15px rgba(56, 189, 248, 0.3),
+    inset 0 0 15px rgba(56, 189, 248, 0.15);
+}
+
+.emerald-card-border {
+  border: 2px solid #10b981;
+  box-shadow: 
+    0 0 15px rgba(16, 185, 129, 0.3),
+    inset 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+/* ===================================================
+   REALISTIC IPL BROADCAST & AUCTION STAGE SYSTEM
+   =================================================== */
+
+/* Realistic Wooden Auctioneer Gavel & Strike Block */
+@keyframes gavelStrikeDown {
+  0% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-38deg) translateY(-14px); }
+  65% { transform: rotate(18deg) translateY(6px); }
+  80% { transform: rotate(0deg) translateY(0); }
+  90% { transform: rotate(-5deg) translateY(-2px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+@keyframes shockwavePulse {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes paddleRaiseUp {
+  0% { transform: translateY(12px) scale(0.95); opacity: 0.8; }
+  60% { transform: translateY(-8px) scale(1.04); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.animate-gavel-strike {
+  animation: gavelStrikeDown 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-origin: bottom right;
+}
+
+.animate-shockwave {
+  animation: shockwavePulse 0.5s ease-out forwards;
+}
+
+.animate-paddle-raise {
+  animation: paddleRaiseUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-live-pulse {
+  animation: livePulse 1.8s infinite ease-in-out;
+}
+
+/* Authentic Wooden Texture & Bevel for Auctioneer Desk & Paddles */
+.wood-mahogany {
+  background: linear-gradient(180deg, #3d1b11 0%, #261009 50%, #170a05 100%);
+  border: 1px solid #5c2919;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 180, 140, 0.25),
+    0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+.brass-gold-trim {
+  background: linear-gradient(135deg, #f7d070 0%, #d4a034 50%, #9c6c18 100%);
+  color: #1a0e04;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Realistic Television Broadcast Lower-Third Banner */
+.broadcast-strap {
+  background: linear-gradient(90deg, #0b0f19 0%, #121829 40%, #0d121f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Authentic 3D Bidding Paddle Styles */
+.paddle-disc {
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.18) 0%, transparent 60%),
+              linear-gradient(180deg, #181d2d 0%, #0d101a 100%);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.8),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.paddle-handle {
+  width: 14px;
+  height: 28px;
+  background: linear-gradient(90deg, #3d2314 0%, #6e3f24 45%, #2a180d 100%);
+  border-radius: 0 0 5px 5px;
+  box-shadow: 
+    inset 1px 0 1px rgba(255, 255, 255, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* TV Broadcast Screen Glass Overlay */
+.tv-scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+/* ===================================================
+   UIVERSE STATS CARD ANIMATION (Inspired by Fcodingx)
+   Adapted to IPL Auction 2026 AI Cyber UI Palette
+   =================================================== */
+.uiverse-stats-card {
+  width: 100%;
+  min-height: 98px;
+  max-height: 98px;
+  padding: 0.65rem 0.85rem;
+  background: rgba(24, 25, 32, 0.75);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: none;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  color: #F5F5F7;
+  cursor: pointer;
+  position: relative;
+}
+
+.uiverse-stats-card:hover,
+.uiverse-stats-card.expanded {
+  min-height: 254px;
+  max-height: 440px;
+  transform: none;
+  background: rgba(28, 30, 38, 0.9);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 
+    0 18px 48px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.uiverse-stats-card .align {
+  padding: 0.1rem 0.2rem 0.35rem 0.2rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+}
+
+.uiverse-stats-card .red {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #FF5F56;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+
+.uiverse-stats-card .yellow {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #FFBD2E;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+
+.uiverse-stats-card .green {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #27C93F;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+
+.uiverse-stats-card:hover .red,
+.uiverse-stats-card.expanded .red,
+.uiverse-stats-card:hover .yellow,
+.uiverse-stats-card.expanded .yellow,
+.uiverse-stats-card:hover .green,
+.uiverse-stats-card.expanded .green {
+  transform: scale(1.1);
+}
+
+.uiverse-stats-card h1 {
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  margin: 0.15rem 0 0.25rem 0;
+  transition: color 0.2s;
+}
+
+.uiverse-stats-card:hover h1,
+.uiverse-stats-card.expanded h1 {
+  color: #0A84FF;
+}
+
+.uiverse-stats-card p {
+  color: rgba(235, 235, 245, 0.6);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.uiverse-stats-content-expanded {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease, max-height 0.35s ease;
+}
+
+.uiverse-stats-card:hover .uiverse-stats-content-expanded,
+.uiverse-stats-card.expanded .uiverse-stats-content-expanded {
+  opacity: 1;
+  max-height: 350px;
+}
+
+.uiverse-stats-card:hover .uiverse-stats-teaser,
+.uiverse-stats-card.expanded .uiverse-stats-teaser {
+  display: none;
+}
+
+/* ===================================================
+   UIVERSE SPEAKER TOGGLE SWITCH (By vinodjangid07)
+   Adapted with IPL Cyber / AI UI Colors & Metrics
+   =================================================== */
+.uiverse-audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.uiverse-audio-checkbox {
+  display: none;
+}
+
+.uiverse-audio-toggle .toggleSwitch {
+  width: 36px;
+  height: 36px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0c0e16;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.uiverse-audio-toggle .toggleSwitch:hover {
+  background-color: #1c1d27;
+  border-color: rgba(10, 132, 255, 0.5);
+  box-shadow: 0 0 15px rgba(10, 132, 255, 0.2), 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.uiverse-audio-toggle .speaker {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition-duration: 0.3s;
+}
+
+.uiverse-audio-toggle .speaker svg {
+  width: 17px;
+  height: 17px;
+}
+
+.uiverse-audio-toggle .speaker svg path:first-child {
+  stroke: #0A84FF;
+  fill: #0A84FF;
+}
+
+.uiverse-audio-toggle .speaker svg path:last-child {
+  stroke: #30D158;
+}
+
+.uiverse-audio-toggle .mute-speaker {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  z-index: 3;
+  transition-duration: 0.3s;
+}
+
+.uiverse-audio-toggle .mute-speaker svg {
+  width: 17px;
+  height: 17px;
+}
+
+.uiverse-audio-toggle .mute-speaker svg path:first-child {
+  stroke: #8E8E93;
+  fill: #8E8E93;
+}
+
+.uiverse-audio-toggle .mute-speaker svg path:last-child {
+  stroke: #FF453A;
+}
+
+/* Checked state = Muted */
+.uiverse-audio-checkbox:checked + .toggleSwitch {
+  border-color: rgba(255, 69, 58, 0.4);
+  background-color: #181215;
+}
+
+.uiverse-audio-checkbox:checked + .toggleSwitch:hover {
+  border-color: rgba(255, 69, 58, 0.7);
+  box-shadow: 0 0 15px rgba(255, 69, 58, 0.25), 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.uiverse-audio-checkbox:checked + .toggleSwitch .speaker {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.uiverse-audio-checkbox:checked + .toggleSwitch .mute-speaker {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.uiverse-audio-checkbox:active + .toggleSwitch {
+  transform: scale(0.85);
+}
+
+
+
+
+
